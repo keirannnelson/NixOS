@@ -33,6 +33,21 @@
 	  geometry-corner-radius = 5;
 	  clip-to-geometry = true;
 	};
+	
+	
+	# Fix monitor arrangement
+	outputs = {
+	  "DP-1"= {
+	    position = _: {
+	      props = { x = 0; y = 0; };
+	    };
+	  };
+	  "DP-2"= {
+	    position = _: {
+	      props = { x = 1920; y = 0; };
+	    };
+	  };
+	};
 
         binds = {
           # Launch Commands
