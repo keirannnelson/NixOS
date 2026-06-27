@@ -21,21 +21,21 @@
     services.xserver.enable = true;
 
 
-	programs.noctalia-greeter = {
-	  enable = true;
-	  package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    programs.noctalia-greeter = {
+      enable = true;
+      package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-	  greeter-args = "";
-	  settings = {
-	    cursor = {
-	      theme = "Adwaita";
-	      size = 24;
-	    };
-	    keyboard = {
-	      layout = "us";
-	    };
-	  };
-	};
+      greeter-args = "";
+      settings = {
+        cursor = {
+          theme = "Adwaita";
+          size = 24;
+        };
+        keyboard = {
+          layout = "us";
+        };
+      };
+    };
 
     services.greetd = {
       enable = true;
@@ -61,17 +61,22 @@
       pulse.enable = true;
     };
 
-
     users.users."keiran" = {
       isNormalUser = true;
       description = "Keiran";
       extraGroups = [ "networkmanager" "wheel" ];
       packages = with pkgs; [
-#	kdePackages.kate
       ];
     };
 
-    security.sudo.wheelNeedsPassword = false;
+    security = {
+      pam.services.kwallet = {
+        name = "kwallet";
+        enableKwallet = true;
+      };
+      sudo.wheelNeedsPassword = false;
+    };
+
 
     programs.firefox.enable = true;
     programs.steam.enable = true;
@@ -83,6 +88,7 @@
       neovim
       vscode
       spotify
+      kdePackages.dolphin
     ];
     
     system.stateVersion = "26.05";
