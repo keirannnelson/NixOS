@@ -32,6 +32,7 @@
 	window-rule = {
 	  geometry-corner-radius = 5;
 	  clip-to-geometry = true;
+	  draw-border-with-background = false;
 	};
 	
 	
