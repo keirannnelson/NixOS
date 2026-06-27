@@ -1,10 +1,10 @@
 { self, inputs, ... }: {
 
   flake.nixosModules.myMachineConfiguration = { pkgs, lib, ... }: {
-    # import any other modules from here
     imports = [
       self.nixosModules.myMachineHardware
       self.nixosModules.niri
+      inputs.noctalia-greeter.nixosModules.default
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -20,16 +20,28 @@
     # You can disable this if you're only using the Wayland session.
     services.xserver.enable = true;
 
-	services.greetd = {
+
+	programs.noctalia-greeter = {
 	  enable = true;
+	  package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+	  greeter-args = "";
 	  settings = {
-	    default_session = {
-	      command = "niri-session";
-	      user = "keiran";
+	    cursor = {
+	      theme = "Adwaita";
+	      size = 24;
+	    };
+	    keyboard = {
+	      layout = "us";
 	    };
 	  };
 	};
-	systemd.user.services.niri.enableDefaultPath = false;
+
+    services.greetd = {
+      enable = true;
+    };
+    systemd.user.services.niri.enableDefaultPath = false;
+    
     # Configure keymap in X11
     services.xserver.xkb = {
       layout = "us";

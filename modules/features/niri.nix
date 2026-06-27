@@ -10,8 +10,8 @@
     packages.myNiri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
       settings = {
-        spawn-sh-at-startup = [
-          "${lib.getExe self'.packages.myNoctalia} ipc call lockScreen lock"
+        spawn-at-startup = [
+	  (lib.getExe self'.packages.myNoctalia)
         ];
 
         xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
