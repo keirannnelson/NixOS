@@ -26,7 +26,7 @@
             active-color = "#38B7FF";
 	  };
 	  border.off = {};
-	  
+	  always-center-single-column = true; 
 	};
         
 	window-rule = {
@@ -35,7 +35,8 @@
 	  draw-border-with-background = false;
 	};
 	
-	
+        
+
 	# Fix monitor arrangement
 	outputs = {
 	  "DP-1"= {
