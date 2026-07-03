@@ -20,7 +20,6 @@
     # You can disable this if you're only using the Wayland session.
     services.xserver.enable = true;
 
-
     programs.noctalia-greeter = {
       enable = true;
       package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -76,8 +75,7 @@
       };
       sudo.wheelNeedsPassword = false;
     };
-
-
+    
     programs.firefox.enable = true;
     programs.steam.enable = true;
     environment.systemPackages = with pkgs; [
@@ -89,6 +87,10 @@
       vscode
       spotify
       kdePackages.dolphin
+      kdePackages.kwallet
+      kdePackages.kwallet-pam
+      kdePackages.kwalletmanager
+      pkgs.devenv
     ];
     
     system.stateVersion = "26.05";
